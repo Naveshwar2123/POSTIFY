@@ -1,0 +1,235 @@
+.onboarding-page {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  background: linear-gradient(135deg, var(--base-bg), var(--bg));
+  padding: 24px;
+}
+
+.onboarding-card {
+  width: 100%;
+  max-width: 600px;
+  padding: 40px;
+}
+
+/* Step Indicator */
+.step-indicator {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 40px;
+  margin-bottom: 40px;
+  position: relative;
+}
+
+.step-dot {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.9rem;
+  background: var(--bg);
+  color: var(--text-light);
+  border: 2px solid var(--border);
+  transition: var(--transition);
+  position: relative;
+  z-index: 2;
+}
+
+.step-dot.active {
+  background: var(--primary);
+  color: var(--white);
+  border-color: var(--primary);
+}
+
+.step-dot.current {
+  box-shadow: 0 0 0 4px rgba(124, 58, 237, 0.2);
+}
+
+.step-line {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 180px;
+  height: 3px;
+  background: var(--border);
+  border-radius: 2px;
+  z-index: 1;
+}
+
+.step-line-fill {
+  height: 100%;
+  background: var(--primary);
+  border-radius: 2px;
+  transition: width 0.4s ease;
+}
+
+/* Step Content */
+.step-content {
+  min-height: 260px;
+}
+
+.step-header {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.step-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--highlight);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.step-header h2 {
+  font-size: 1.6rem;
+  color: var(--dark);
+  margin: 8px 0 4px;
+}
+
+.step-header p {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+}
+
+.onboarding-input {
+  font-size: 1.1rem;
+  padding: 16px;
+  text-align: center;
+}
+
+/* Role Chips */
+.role-suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+.role-chip {
+  padding: 8px 16px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border-purple);
+  background: var(--white);
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.role-chip:hover, .role-chip.active {
+  background: var(--primary);
+  color: var(--white);
+  border-color: var(--primary);
+}
+
+/* Situation Options */
+.situation-options {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.situation-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 24px 32px;
+  border-radius: var(--radius-lg);
+  border: 2px solid var(--border);
+  background: var(--white);
+  cursor: pointer;
+  transition: var(--transition);
+  min-width: 140px;
+}
+
+.situation-btn:hover {
+  border-color: var(--primary-light);
+  transform: translateY(-2px);
+}
+
+.situation-btn.active {
+  border-color: var(--primary);
+  background: var(--bg);
+  box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.1);
+}
+
+.situation-icon {
+  font-size: 2rem;
+}
+
+.situation-btn span:last-child {
+  font-weight: 600;
+  color: var(--text-primary);
+  font-size: 0.9rem;
+}
+
+/* Timeline Options */
+.timeline-options {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+}
+
+.timeline-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 28px 36px;
+  border-radius: var(--radius-lg);
+  border: 2px solid var(--border);
+  background: var(--white);
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.timeline-btn:hover {
+  border-color: var(--primary-light);
+  transform: translateY(-2px);
+}
+
+.timeline-btn.active {
+  border-color: var(--primary);
+  background: linear-gradient(135deg, var(--bg), #F3E8FF);
+  box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.1);
+}
+
+.timeline-days {
+  font-family: var(--font-heading);
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--primary);
+}
+
+.timeline-label {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+/* Navigation */
+.onboarding-nav {
+  display: flex;
+  align-items: center;
+  margin-top: 36px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+}
+
+@media (max-width: 480px) {
+  .onboarding-card { padding: 24px 16px; }
+  .situation-options { flex-direction: column; align-items: center; }
+  .timeline-options { flex-direction: column; align-items: center; }
+  .step-indicator { gap: 24px; }
+  .step-line { width: 120px; }
+}

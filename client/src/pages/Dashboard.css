@@ -1,0 +1,221 @@
+.dashboard-page {
+  padding-top: 96px;
+  padding-bottom: 60px;
+  background: var(--base-bg);
+  min-height: 100vh;
+}
+
+/* Header */
+.dash-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.dash-welcome h1 {
+  font-size: 1.8rem;
+  color: var(--dark);
+}
+
+.dash-welcome p {
+  color: var(--text-secondary);
+  margin-top: 4px;
+}
+
+.dash-welcome strong {
+  color: var(--primary);
+}
+
+.dash-streak {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: linear-gradient(135deg, #FEF3C7, #FDE68A);
+  padding: 16px 24px;
+  border-radius: var(--radius-lg);
+  border: 1px solid #F59E0B33;
+}
+
+.streak-icon {
+  font-size: 2rem;
+  color: #F59E0B;
+}
+
+.streak-count {
+  display: block;
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 1.4rem;
+  color: #92400E;
+}
+
+.streak-label {
+  font-size: 0.75rem;
+  color: #B45309;
+  font-weight: 500;
+}
+
+/* Progress */
+.dash-progress {
+  margin-bottom: 24px;
+  padding: 20px 28px;
+}
+
+.progress-info {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.progress-text {
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--text-primary);
+}
+
+.progress-percent {
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.progress-bar {
+  height: 10px;
+  background: var(--bg);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--primary), var(--highlight));
+  border-radius: var(--radius-full);
+  transition: width 0.6s ease;
+}
+
+/* Filters */
+.dash-filters {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 28px;
+  flex-wrap: wrap;
+}
+
+.filter-btn {
+  padding: 8px 20px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border-purple);
+  background: var(--white);
+  color: var(--text-secondary);
+  font-weight: 500;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.filter-btn.active, .filter-btn:hover {
+  background: var(--primary);
+  color: var(--white);
+  border-color: var(--primary);
+}
+
+/* Day Cards */
+.days-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 20px;
+}
+
+.day-card {
+  padding: 20px;
+  transition: var(--transition);
+  position: relative;
+  overflow: hidden;
+}
+
+.day-card.done {
+  border-left: 4px solid var(--success);
+  opacity: 0.85;
+}
+
+.day-card.done::after {
+  content: '✓';
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 24px;
+  height: 24px;
+  background: var(--success);
+  color: var(--white);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.day-card:hover {
+  transform: translateY(-3px);
+}
+
+.day-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.day-number {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  color: var(--primary);
+  font-size: 0.95rem;
+}
+
+.day-topic {
+  color: var(--text-primary);
+  font-size: 0.9rem;
+  line-height: 1.5;
+  margin-bottom: 16px;
+  min-height: 40px;
+}
+
+.day-card-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.mark-done-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 2px solid var(--border);
+  background: var(--white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: var(--transition);
+  color: var(--text-light);
+}
+
+.mark-done-btn:hover {
+  border-color: var(--success);
+  color: var(--success);
+}
+
+.mark-done-btn.checked {
+  background: var(--success);
+  border-color: var(--success);
+  color: var(--white);
+}
+
+@media (max-width: 480px) {
+  .dash-header { flex-direction: column; align-items: flex-start; }
+  .dash-welcome h1 { font-size: 1.4rem; }
+  .days-grid { grid-template-columns: 1fr; }
+}

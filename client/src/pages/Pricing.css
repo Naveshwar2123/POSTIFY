@@ -1,0 +1,28 @@
+.pricing-page { padding-top: 96px; padding-bottom: 60px; background: var(--base-bg); min-height: 100vh; }
+.pricing-header { text-align: center; margin-bottom: 48px; }
+.pricing-header h1 { font-size: 2.2rem; color: var(--dark); }
+.pricing-header p { color: var(--text-secondary); font-size: 1.05rem; margin-top: 6px; }
+
+.pricing-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; max-width: 800px; margin: 0 auto 64px; }
+
+.pricing-card { padding: 36px; position: relative; display: flex; flex-direction: column; }
+.pricing-card.pro { border: 2px solid var(--primary); box-shadow: 0 8px 40px rgba(124, 58, 237, 0.15); }
+.popular-badge { position: absolute; top: -14px; left: 50%; transform: translateX(-50%); background: linear-gradient(135deg, var(--primary), var(--highlight)); color: var(--white); padding: 6px 20px; border-radius: var(--radius-full); font-size: 0.8rem; font-weight: 700; }
+
+.plan-header { margin-bottom: 24px; }
+.plan-header h3 { font-size: 1.3rem; color: var(--dark); margin-bottom: 8px; }
+.price-amount { font-family: var(--font-heading); font-size: 2.8rem; font-weight: 800; color: var(--primary); }
+.price-period { font-size: 0.9rem; color: var(--text-secondary); margin-left: 4px; }
+
+.plan-features { list-style: none; display: flex; flex-direction: column; gap: 12px; margin-bottom: 28px; flex: 1; }
+.plan-features li { display: flex; align-items: center; gap: 10px; font-size: 0.9rem; color: var(--text-primary); }
+.check { color: var(--success); font-size: 1.1rem; flex-shrink: 0; }
+
+.faq-section { max-width: 700px; margin: 0 auto; }
+.faq-section h2 { text-align: center; font-size: 1.6rem; color: var(--dark); margin-bottom: 28px; }
+.faq-list { display: flex; flex-direction: column; gap: 12px; }
+.faq-item { padding: 18px 24px; cursor: pointer; }
+.faq-q { display: flex; align-items: center; justify-content: space-between; font-weight: 600; color: var(--text-primary); font-size: 0.95rem; }
+.faq-a { margin-top: 12px; color: var(--text-secondary); font-size: 0.9rem; line-height: 1.6; }
+
+@media (max-width: 600px) { .pricing-grid { grid-template-columns: 1fr; } }
