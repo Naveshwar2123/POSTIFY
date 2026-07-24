@@ -33,3 +33,9 @@ app.listen(PORT, () => {
 });
 
 module.exports = app;
+
+
+app.use(cors({
+  origin: ["https://postify-frontend-gamma.vercel.app/"],
+  credentials: true
+}));
